@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colorize-bw-images"
+version = "0.1.0"
+description = "Colourizing Old B&W Images using OpenCV DNN and Lab colour space."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    { name = "Mobin Yousefi", email = "mobin@example.com" }
+]
+license = { text = "MIT" }
+keywords = ["deep-learning", "image-colorization", "opencv", "computer-vision"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+dependencies = [
+    "opencv-python>=4.7",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.6.0",
+    "black>=24.0",
+]
+
+[project.scripts]
+colorize-bw-images = "colorize_bw_images.cli:main"
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I", "B"]
+ignore = ["E203", "E266", "E501", "W503"]
+src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
